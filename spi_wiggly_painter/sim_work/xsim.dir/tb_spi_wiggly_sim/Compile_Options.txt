@@ -1,0 +1,1 @@
+"tb_spi_wiggly" -s "tb_spi_wiggly_sim" 

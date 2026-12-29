@@ -1,0 +1,621 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Tue Dec 29 13:17:03 2026
+# Process ID: 19540
+# Current directory: C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter
+# Command line: vivado.exe -mode batch -nojournal -log reports\synth.log -source build_check.tcl
+# Log file: C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/reports/synth.log
+# Journal file: 
+# Running On: Paned-nb1, OS: Windows, CPU Frequency: 2112 MHz, CPU Physical cores: 4, Host memory: 16985 MB
+#-----------------------------------------------------------
+source build_check.tcl
+# set part "xc7a35tcpg236-1"
+# set src_dir [file dirname [file normalize [info script]]]
+# read_verilog [list \
+#     "$src_dir/top.v" \
+#     "$src_dir/debounce.v" \
+#     "$src_dir/canvas_bram.v" \
+#     "$src_dir/picture_rom.v" \
+#     "$src_dir/picture_loader.v" \
+#     "$src_dir/color_filter.v" \
+#     "$src_dir/touch_hr2046.v" \
+#     "$src_dir/ili9341_driver.v" \
+#     "$src_dir/canvas_writer.v" \
+#     "$src_dir/wiggle_engine.v" \
+#     "$src_dir/bomb_controller.v" \
+#     "$src_dir/kiru_mipmap_bram.v" \
+#     "$src_dir/kiru_mosaic.v" \
+#     "$src_dir/SegmentDisplay.v" \
+# ]
+read_verilog: Time (s): cpu = 00:00:17 ; elapsed = 00:00:21 . Memory (MB): peak = 382.430 ; gain = 67.457
+# read_mem "$src_dir/picture.mem"
+# read_xdc "$src_dir/Basys3_Master.xdc"
+# synth_design -top top -part $part
+Command: synth_design -top top -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 16624
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Users/panmu/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:16 ; elapsed = 00:00:21 . Memory (MB): peak = 1189.117 ; gain = 407.242
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'top' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/top.v:3]
+INFO: [Synth 8-6157] synthesizing module 'btn_debounce' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/debounce.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'btn_debounce' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/debounce.v:3]
+INFO: [Synth 8-6157] synthesizing module 'touch_hr2046' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/touch_hr2046.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'touch_hr2046' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/touch_hr2046.v:6]
+INFO: [Synth 8-6157] synthesizing module 'ili9341_driver' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/ili9341_driver.v:6]
+	Parameter SPI_HALF_DIV bound to: 4 - type: integer 
+	Parameter SIM_FAST bound to: 0 - type: integer 
+	Parameter MADCTL_VAL bound to: 8'b00101000 
+INFO: [Synth 8-6155] done synthesizing module 'ili9341_driver' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/ili9341_driver.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bomb_controller' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/bomb_controller.v:6]
+INFO: [Synth 8-226] default block is never used [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/bomb_controller.v:44]
+INFO: [Synth 8-6155] done synthesizing module 'bomb_controller' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/bomb_controller.v:6]
+INFO: [Synth 8-6157] synthesizing module 'picture_loader' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_loader.v:4]
+	Parameter MEM_FILE bound to: picture.mem - type: string 
+INFO: [Synth 8-6157] synthesizing module 'picture_rom' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_rom.v:4]
+	Parameter MEM_FILE bound to: picture.mem - type: string 
+INFO: [Synth 8-3876] $readmem data file 'picture.mem' is read successfully [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_rom.v:17]
+INFO: [Synth 8-6155] done synthesizing module 'picture_rom' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_rom.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'picture_loader' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_loader.v:4]
+INFO: [Synth 8-6157] synthesizing module 'wiggle_engine' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/wiggle_engine.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'wiggle_engine' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/wiggle_engine.v:7]
+INFO: [Synth 8-6157] synthesizing module 'kiru_mosaic' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v:8]
+INFO: [Synth 8-6157] synthesizing module 'kiru_mipmap_bram' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mipmap_bram.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'kiru_mipmap_bram' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mipmap_bram.v:11]
+INFO: [Synth 8-6157] synthesizing module 'color_filter' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/color_filter.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'color_filter' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/color_filter.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'kiru_mosaic' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v:8]
+INFO: [Synth 8-6157] synthesizing module 'canvas_writer' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_writer.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'canvas_writer' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_writer.v:5]
+INFO: [Synth 8-6157] synthesizing module 'canvas_bram' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_bram.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'canvas_bram' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_bram.v:5]
+INFO: [Synth 8-6157] synthesizing module 'segment_display' [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/SegmentDisplay.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'segment_display' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/SegmentDisplay.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'top' (0#1) [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/top.v:3]
+WARNING: [Synth 8-6014] Unused sequential element write_parent_avg.sr_reg was removed.  [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v:282]
+WARNING: [Synth 8-6014] Unused sequential element write_parent_avg.sg_reg was removed.  [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v:283]
+WARNING: [Synth 8-6014] Unused sequential element write_parent_avg.sb_reg was removed.  [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v:284]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:28 ; elapsed = 00:00:35 . Memory (MB): peak = 1380.480 ; gain = 598.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:28 ; elapsed = 00:00:35 . Memory (MB): peak = 1380.480 ; gain = 598.605
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:28 ; elapsed = 00:00:35 . Memory (MB): peak = 1380.480 ; gain = 598.605
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.160 . Memory (MB): peak = 1380.480 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/Basys3_Master.xdc]
+Finished Parsing XDC File [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/Basys3_Master.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/Basys3_Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1406.887 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.057 . Memory (MB): peak = 1406.887 ; gain = 0.000
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Users/panmu/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:59 ; elapsed = 00:01:12 . Memory (MB): peak = 1406.887 ; gain = 625.012
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:59 ; elapsed = 00:01:12 . Memory (MB): peak = 1406.887 ; gain = 625.012
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:59 ; elapsed = 00:01:12 . Memory (MB): peak = 1406.887 ; gain = 625.012
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'touch_hr2046'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'bomb_controller'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'picture_loader'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'kiru_mosaic'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'canvas_writer'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+            S_CLEAR_INIT |                               00 |                               00
+                  S_IDLE |                               01 |                               01
+                  S_FUSE |                               10 |                               10
+               S_EXPLODE |                               11 |                               11
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'bomb_controller'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                              001 |                               00
+                  S_LOAD |                              010 |                               01
+                 S_DRAIN |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'picture_loader'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                          0000001 |                              000
+             S_BUILD_L10 |                          1000000 |                              001
+              S_BUILD_UP |                          0100000 |                              010
+             S_HOLD_INIT |                          0010000 |                              011
+                 S_SWEEP |                          0001000 |                              100
+                S_REVEAL |                          0000010 |                              110
+             S_HOLD_STEP |                          0000100 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'kiru_mosaic'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                  S_IDLE |                               00 |                               00
+                 S_STAMP |                               01 |                               01
+                  S_STEP |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'canvas_writer'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:11 ; elapsed = 00:01:25 . Memory (MB): peak = 1406.887 ; gain = 625.012
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 2     
+	   2 Input   24 Bit       Adders := 1     
+	   2 Input   20 Bit       Adders := 1     
+	   2 Input   17 Bit       Adders := 2     
+	   3 Input   17 Bit       Adders := 4     
+	   2 Input   16 Bit       Adders := 1     
+	   2 Input   14 Bit       Adders := 2     
+	   2 Input   12 Bit       Adders := 7     
+	   3 Input   12 Bit       Adders := 3     
+	   2 Input   11 Bit       Adders := 6     
+	   2 Input   10 Bit       Adders := 20    
+	   3 Input   10 Bit       Adders := 4     
+	   4 Input   10 Bit       Adders := 2     
+	   2 Input    9 Bit       Adders := 7     
+	   3 Input    9 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 6     
+	   4 Input    8 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 5     
+	   2 Input    5 Bit       Adders := 8     
+	   3 Input    5 Bit       Adders := 2     
+	   4 Input    5 Bit       Adders := 2     
+	   2 Input    4 Bit       Adders := 12    
+	   4 Input    4 Bit       Adders := 1     
+	   3 Input    4 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 11    
+	   3 Input    3 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 2     
++---XORs : 
+	   2 Input      5 Bit         XORs := 1     
++---Registers : 
+	               24 Bit    Registers := 2     
+	               20 Bit    Registers := 1     
+	               17 Bit    Registers := 7     
+	               16 Bit    Registers := 4     
+	               14 Bit    Registers := 2     
+	               12 Bit    Registers := 4     
+	               11 Bit    Registers := 7     
+	               10 Bit    Registers := 20    
+	                9 Bit    Registers := 17    
+	                8 Bit    Registers := 6     
+	                7 Bit    Registers := 2     
+	                6 Bit    Registers := 6     
+	                5 Bit    Registers := 7     
+	                4 Bit    Registers := 5     
+	                3 Bit    Registers := 6     
+	                2 Bit    Registers := 9     
+	                1 Bit    Registers := 65    
++---RAMs : 
+	             675K Bit	(76800 X 9 bit)          RAMs := 1     
+	              18K Bit	(2048 X 9 bit)          RAMs := 1     
++---ROMs : 
+	                    ROMs := 1     
++---Muxes : 
+	   2 Input   24 Bit        Muxes := 3     
+	   8 Input   24 Bit        Muxes := 1     
+	   8 Input   20 Bit        Muxes := 1     
+	   4 Input   17 Bit        Muxes := 1     
+	   2 Input   17 Bit        Muxes := 5     
+	   3 Input   17 Bit        Muxes := 1     
+	   7 Input   17 Bit        Muxes := 1     
+	   8 Input   16 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 15    
+	   6 Input   16 Bit        Muxes := 2     
+	   3 Input   16 Bit        Muxes := 1     
+	   4 Input   16 Bit        Muxes := 1     
+	   5 Input   16 Bit        Muxes := 1     
+	   8 Input   14 Bit        Muxes := 2     
+	   2 Input   14 Bit        Muxes := 2     
+	   8 Input   12 Bit        Muxes := 1     
+	   2 Input   12 Bit        Muxes := 11    
+	   3 Input   12 Bit        Muxes := 1     
+	   4 Input   11 Bit        Muxes := 1     
+	   2 Input   11 Bit        Muxes := 7     
+	   7 Input   11 Bit        Muxes := 1     
+	   3 Input   11 Bit        Muxes := 2     
+	   2 Input   10 Bit        Muxes := 11    
+	   7 Input   10 Bit        Muxes := 5     
+	   2 Input    9 Bit        Muxes := 19    
+	   8 Input    9 Bit        Muxes := 1     
+	  12 Input    9 Bit        Muxes := 1     
+	   5 Input    9 Bit        Muxes := 1     
+	   7 Input    9 Bit        Muxes := 2     
+	   2 Input    8 Bit        Muxes := 8     
+	   8 Input    8 Bit        Muxes := 3     
+	   4 Input    8 Bit        Muxes := 1     
+	   4 Input    7 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 3     
+	   7 Input    7 Bit        Muxes := 3     
+	   8 Input    6 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 8     
+	   4 Input    6 Bit        Muxes := 1     
+	   7 Input    6 Bit        Muxes := 2     
+	   8 Input    5 Bit        Muxes := 2     
+	   5 Input    5 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 5     
+	   3 Input    5 Bit        Muxes := 2     
+	   8 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 10    
+	   7 Input    4 Bit        Muxes := 4     
+	   4 Input    4 Bit        Muxes := 1     
+	   5 Input    4 Bit        Muxes := 1     
+	   3 Input    3 Bit        Muxes := 1     
+	   8 Input    3 Bit        Muxes := 4     
+	   2 Input    3 Bit        Muxes := 18    
+	   4 Input    3 Bit        Muxes := 1     
+	  16 Input    3 Bit        Muxes := 2     
+	   7 Input    3 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 11    
+	   8 Input    2 Bit        Muxes := 1     
+	   4 Input    2 Bit        Muxes := 2     
+	   5 Input    2 Bit        Muxes := 1     
+	   7 Input    2 Bit        Muxes := 1     
+	   3 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 87    
+	   3 Input    1 Bit        Muxes := 17    
+	   8 Input    1 Bit        Muxes := 35    
+	   4 Input    1 Bit        Muxes := 11    
+	   6 Input    1 Bit        Muxes := 1     
+	   7 Input    1 Bit        Muxes := 16    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+DSP Report: Generating DSP scaled_x_full, operation Mode is: A*(B:0xb4).
+DSP Report: operator scaled_x_full is absorbed into DSP scaled_x_full.
+DSP Report: Generating DSP scaled_y_full, operation Mode is: A*(B:0x87).
+DSP Report: operator scaled_y_full is absorbed into DSP scaled_y_full.
+DSP Report: Generating DSP b_adx_sq_r2_reg, operation Mode is: (A2*B2)'.
+DSP Report: register b_adx_r1_reg is absorbed into DSP b_adx_sq_r2_reg.
+DSP Report: register b_adx_r1_reg is absorbed into DSP b_adx_sq_r2_reg.
+DSP Report: register b_adx_sq_r2_reg is absorbed into DSP b_adx_sq_r2_reg.
+DSP Report: operator b_adx_sq_r20 is absorbed into DSP b_adx_sq_r2_reg.
+DSP Report: Generating DSP b_dist2, operation Mode is: PCIN+(A2*B2)'.
+DSP Report: register b_ady_r1_reg is absorbed into DSP b_dist2.
+DSP Report: register b_ady_r1_reg is absorbed into DSP b_dist2.
+DSP Report: register b_ady_sq_r2_reg is absorbed into DSP b_dist2.
+DSP Report: operator b_dist2 is absorbed into DSP b_dist2.
+DSP Report: operator b_ady_sq_r20 is absorbed into DSP b_dist2.
+DSP Report: Generating DSP h_adx_sq_r2_reg, operation Mode is: (A2*B2)'.
+DSP Report: register h_adx_r1_reg is absorbed into DSP h_adx_sq_r2_reg.
+DSP Report: register h_adx_r1_reg is absorbed into DSP h_adx_sq_r2_reg.
+DSP Report: register h_adx_sq_r2_reg is absorbed into DSP h_adx_sq_r2_reg.
+DSP Report: operator h_adx_sq_r20 is absorbed into DSP h_adx_sq_r2_reg.
+DSP Report: Generating DSP h_dist2, operation Mode is: PCIN+(A2*B2)'.
+DSP Report: register h_ady_r1_reg is absorbed into DSP h_dist2.
+DSP Report: register h_ady_r1_reg is absorbed into DSP h_dist2.
+DSP Report: register h_ady_sq_r2_reg is absorbed into DSP h_dist2.
+DSP Report: operator h_dist2 is absorbed into DSP h_dist2.
+DSP Report: operator h_ady_sq_r20 is absorbed into DSP h_dist2.
+DSP Report: Generating DSP s_adx_sq_r2_reg, operation Mode is: (A2*B2)'.
+DSP Report: register s_adx_r1_reg is absorbed into DSP s_adx_sq_r2_reg.
+DSP Report: register s_adx_r1_reg is absorbed into DSP s_adx_sq_r2_reg.
+DSP Report: register s_adx_sq_r2_reg is absorbed into DSP s_adx_sq_r2_reg.
+DSP Report: operator s_adx_sq_r20 is absorbed into DSP s_adx_sq_r2_reg.
+DSP Report: Generating DSP s_dist2, operation Mode is: PCIN+(A2*B2)'.
+DSP Report: register s_ady_r1_reg is absorbed into DSP s_dist2.
+DSP Report: register s_ady_r1_reg is absorbed into DSP s_dist2.
+DSP Report: register s_ady_sq_r2_reg is absorbed into DSP s_dist2.
+DSP Report: operator s_dist2 is absorbed into DSP s_dist2.
+DSP Report: operator s_ady_sq_r20 is absorbed into DSP s_dist2.
+DSP Report: Generating DSP avg_b_full, operation Mode is: A2*(B:0x6e).
+DSP Report: register sum_b_reg is absorbed into DSP avg_b_full.
+DSP Report: operator avg_b_full is absorbed into DSP avg_b_full.
+DSP Report: Generating DSP avg_g_full, operation Mode is: A2*(B:0x6e).
+DSP Report: register sum_g_reg is absorbed into DSP avg_g_full.
+DSP Report: operator avg_g_full is absorbed into DSP avg_g_full.
+DSP Report: Generating DSP avg_r_full, operation Mode is: A2*(B:0x6e).
+DSP Report: register sum_r_reg is absorbed into DSP avg_r_full.
+DSP Report: operator avg_r_full is absorbed into DSP avg_r_full.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__0) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__1) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__2) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__3) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__4) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__5) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__6) is unused and will be removed from module top.
+WARNING: [Synth 8-3332] Sequential element (u_bram/mem_reg_mux_sel_a_pos_1__7) is unused and will be removed from module top.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:40 ; elapsed = 00:01:56 . Memory (MB): peak = 1406.887 ; gain = 625.012
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-5835] Resources of type BRAM have been overutilized. Used = 109, Available = 100. Will try to implement using LUT-RAM. 
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++---------------+-------------------+---------------+----------------+
+|Module Name    | RTL Object        | Depth x Width | Implemented As | 
++---------------+-------------------+---------------+----------------+
+|ili9341_driver | init_rom          | 64x10         | LUT            | 
+|picture_rom    | rd_data_reg       | 131072x9      | Block RAM      | 
+|ili9341_driver | init_rom          | 64x10         | LUT            | 
+|picture_loader | u_rom/rd_data_reg | 131072x9      | Block RAM      | 
++---------------+-------------------+---------------+----------------+
+
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object     | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|u_kiru      | u_mip/mem_reg  | 2 K x 9(READ_FIRST)    | W |   | 2 K x 9(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      | 
+|top         | u_bram/mem_reg | 75 K x 9(READ_FIRST)   | W |   | 75 K x 9(WRITE_FIRST)  |   | R | Port A and B     | 0      | 27     | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++----------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name     | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|touch_hr2046    | A*(B:0xb4)    | 12     | 8      | -      | -      | 20     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|touch_hr2046    | A*(B:0x87)    | 12     | 8      | -      | -      | 20     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|bomb_controller | (A2*B2)'      | 10     | 10     | -      | -      | 20     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|bomb_controller | PCIN+(A2*B2)' | 10     | 10     | -      | -      | 21     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|bomb_controller | (A2*B2)'      | 10     | 10     | -      | -      | 20     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|bomb_controller | PCIN+(A2*B2)' | 10     | 10     | -      | -      | 21     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|bomb_controller | (A2*B2)'      | 10     | 10     | -      | -      | 20     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|bomb_controller | PCIN+(A2*B2)' | 10     | 10     | -      | -      | 21     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|kiru_mosaic     | A2*(B:0x6e)   | 10     | 7      | -      | -      | 17     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|kiru_mosaic     | A2*(B:0x6e)   | 10     | 7      | -      | -      | 17     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|kiru_mosaic     | A2*(B:0x6e)   | 10     | 7      | -      | -      | 17     | 1    | 0    | -    | -    | -     | 0    | 0    | 
++----------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:12 ; elapsed = 00:02:29 . Memory (MB): peak = 1493.746 ; gain = 711.871
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:22 ; elapsed = 00:02:40 . Memory (MB): peak = 1597.934 ; gain = 816.059
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name | RTL Object     | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|u_kiru      | u_mip/mem_reg  | 2 K x 9(READ_FIRST)    | W |   | 2 K x 9(WRITE_FIRST)   |   | R | Port A and B     | 1      | 0      | 
+|top         | u_bram/mem_reg | 75 K x 9(READ_FIRST)   | W |   | 75 K x 9(WRITE_FIRST)  |   | R | Port A and B     | 0      | 27     | 
++------------+----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_8 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_0__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_1__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_2__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_3__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_4__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_5__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_6__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_7__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_pic_loader/u_rom/rd_data_reg_1_8__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_kiru/u_mip/mem_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_8 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_0__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_1__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_2__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_3__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_4__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_5__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_6__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_7__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance u_bram/mem_reg_1_8__0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:26 ; elapsed = 00:02:44 . Memory (MB): peak = 1598.941 ; gain = 817.066
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:36 ; elapsed = 00:02:53 . Memory (MB): peak = 1599.762 ; gain = 817.887
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:36 ; elapsed = 00:02:53 . Memory (MB): peak = 1599.762 ; gain = 817.887
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:37 ; elapsed = 00:02:54 . Memory (MB): peak = 1599.762 ; gain = 817.887
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:37 ; elapsed = 00:02:54 . Memory (MB): peak = 1599.762 ; gain = 817.887
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:37 ; elapsed = 00:02:54 . Memory (MB): peak = 1599.770 ; gain = 817.895
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:37 ; elapsed = 00:02:54 . Memory (MB): peak = 1599.770 ; gain = 817.895
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++----------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name     | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|bomb_controller | (A'*B')'      | 10     | 10     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|bomb_controller | PCIN+(A'*B')' | 9      | 9      | -      | -      | 21     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|bomb_controller | (A'*B')'      | 10     | 10     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|bomb_controller | PCIN+(A'*B')' | 8      | 8      | -      | -      | 21     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|bomb_controller | (A'*B')'      | 10     | 10     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|bomb_controller | PCIN+(A'*B')' | 10     | 10     | -      | -      | 21     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|kiru_mosaic     | A'*B          | 10     | 7      | -      | -      | 17     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|kiru_mosaic     | A'*B          | 10     | 7      | -      | -      | 17     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|kiru_mosaic     | A'*B          | 10     | 7      | -      | -      | 17     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|touch_hr2046    | A*B           | 12     | 8      | -      | -      | 20     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|touch_hr2046    | A*B           | 12     | 8      | -      | -      | 20     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++----------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |BUFG     |     1|
+|2     |CARRY4   |   309|
+|3     |DSP48E1  |    11|
+|7     |LUT1     |    93|
+|8     |LUT2     |   572|
+|9     |LUT3     |   380|
+|10    |LUT4     |   530|
+|11    |LUT5     |   421|
+|12    |LUT6     |   672|
+|13    |MUXF7    |     6|
+|14    |RAMB18E1 |     1|
+|15    |RAMB36E1 |    54|
+|43    |FDRE     |  1042|
+|44    |FDSE     |    21|
+|45    |IBUF     |    24|
+|46    |OBUF     |    36|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:37 ; elapsed = 00:02:54 . Memory (MB): peak = 1599.770 ; gain = 817.895
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 11 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:59 ; elapsed = 00:02:44 . Memory (MB): peak = 1599.770 ; gain = 791.488
+Synthesis Optimization Complete : Time (s): cpu = 00:02:37 ; elapsed = 00:02:55 . Memory (MB): peak = 1599.770 ; gain = 817.895
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.119 . Memory (MB): peak = 1611.816 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 381 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/Basys3_Master.xdc]
+Finished Parsing XDC File [C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/Basys3_Master.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1615.492 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: be8c6f5b
+INFO: [Common 17-83] Releasing license: Synthesis
+93 Infos, 14 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:52 ; elapsed = 00:03:23 . Memory (MB): peak = 1615.492 ; gain = 1233.063
+# file mkdir "$src_dir/reports"
+# report_utilization -file "$src_dir/reports/utilization_synth.rpt"
+# report_timing_summary -max_paths 5 -file "$src_dir/reports/timing_synth.rpt"
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1642.242 ; gain = 26.750
+# puts "=== SYNTHESIS COMPLETE ==="
+=== SYNTHESIS COMPLETE ===
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 29 13:21:05 2026...

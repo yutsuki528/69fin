@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_spi_wiggly_sim/xsimk.exe -runall -simmode gui -wdb tb_spi_wiggly_sim.wdb -simrunnum 0 -socket 51598
+Design successfully loaded
+Design Loading Memory Usage: 8132 KB (Peak: 8132 KB)
+Design Loading CPU Usage: 171 ms
+Simulation completed
+Simulation Memory Usage: 8780 KB (Peak: 8780 KB)
+Simulation CPU Usage: 7124 ms

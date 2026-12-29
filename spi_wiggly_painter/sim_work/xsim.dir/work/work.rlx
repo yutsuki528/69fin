@@ -1,0 +1,19 @@
+0.7
+2020.2
+Oct 14 2022
+05:20:55
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/SegmentDisplay.v,1798527588,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_bram.v,,segment_display,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/bomb_controller.v,1798521185,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mipmap_bram.v,,bomb_controller,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_bram.v,1798521731,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_rom.v,,canvas_bram,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_writer.v,1798521185,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/wiggle_engine.v,,canvas_writer,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/color_filter.v,1798520900,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/touch_hr2046.v,,color_filter,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/debounce.v,1798520900,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/SegmentDisplay.v,,btn_debounce,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/ili9341_driver.v,1798521112,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_writer.v,,ili9341_driver,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mipmap_bram.v,1798521185,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v,,kiru_mipmap_bram,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v,1798523458,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/top.v,,kiru_mosaic,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_loader.v,1798520900,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/color_filter.v,,picture_loader,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_rom.v,1798521731,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_loader.v,,picture_rom,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/tb_spi_wiggly.v,1798522630,verilog,,,,tb_spi_wiggly,,,,,,,,
+,,,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/tb_spi_wiggly.v,,top,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/touch_hr2046.v,1798521112,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/ili9341_driver.v,,touch_hr2046,,,,,,,,
+C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/wiggle_engine.v,1798521185,verilog,,C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/bomb_controller.v,,wiggle_engine,,,,,,,,

@@ -1,0 +1,35 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Tue Dec 29 13:30:04 2026
+# Process ID: 67964
+# Current directory: C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter
+# Command line: vivado.exe -mode batch -nojournal -log reports\synth.log -source build_check.tcl
+# Log file: C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/reports/synth.log
+# Journal file: 
+# Running On: Paned-nb1, OS: Windows, CPU Frequency: 2112 MHz, CPU Physical cores: 4, Host memory: 16985 MB
+#-----------------------------------------------------------
+source build_check.tcl
+# set part "xc7a35tcpg236-1"
+# set src_dir [file dirname [file normalize [info script]]]
+# read_verilog [list \
+#     "$src_dir/top.v" \
+#     "$src_dir/debounce.v" \
+#     "$src_dir/canvas_bram.v" \
+#     "$src_dir/picture_rom.v" \
+#     "$src_dir/picture_loader.v" \
+#     "$src_dir/color_filter.v" \
+#     "$src_dir/touch_hr2046.v" \
+#     "$src_dir/ili9341_driver.v" \
+#     "$src_dir/canvas_writer.v" \
+#     "$src_dir/wiggle_engine.v" \
+#     "$src_dir/bomb_controller.v" \
+#     "$src_dir/kiru_mipmap_bram.v" \
+#     "$src_dir/kiru_mosaic.v" \
+#     "$src_dir/SegmentDisplay.v" \
+# ]
+read_verilog: Time (s): cpu = 00:00:18 ; elapsed = 00:00:30 . Memory (MB): peak = 381.863 ; gain = 66.949
+# read_mem [list "$src_dir/picture_0.mem" "$src_dir/picture_1.mem"]
+ERROR: [Common 17-69] Command failed: File 'C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_0.mem' does not exist
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 29 13:30:46 2026...

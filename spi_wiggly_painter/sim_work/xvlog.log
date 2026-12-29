@@ -1,0 +1,30 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/debounce.v" into library work
+INFO: [VRFC 10-311] analyzing module btn_debounce
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/SegmentDisplay.v" into library work
+INFO: [VRFC 10-311] analyzing module segment_display
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_bram.v" into library work
+INFO: [VRFC 10-311] analyzing module canvas_bram
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_rom.v" into library work
+INFO: [VRFC 10-311] analyzing module picture_rom
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/picture_loader.v" into library work
+INFO: [VRFC 10-311] analyzing module picture_loader
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/color_filter.v" into library work
+INFO: [VRFC 10-311] analyzing module color_filter
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/touch_hr2046.v" into library work
+INFO: [VRFC 10-311] analyzing module touch_hr2046
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/ili9341_driver.v" into library work
+INFO: [VRFC 10-311] analyzing module ili9341_driver
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_writer.v" into library work
+INFO: [VRFC 10-311] analyzing module canvas_writer
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/wiggle_engine.v" into library work
+INFO: [VRFC 10-311] analyzing module wiggle_engine
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/bomb_controller.v" into library work
+INFO: [VRFC 10-311] analyzing module bomb_controller
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mipmap_bram.v" into library work
+INFO: [VRFC 10-311] analyzing module kiru_mipmap_bram
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v" into library work
+INFO: [VRFC 10-311] analyzing module kiru_mosaic
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/top.v" into library work
+INFO: [VRFC 10-311] analyzing module top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/tb_spi_wiggly.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_spi_wiggly
