@@ -20,12 +20,15 @@ module top (
     output wire        lcd_mosi,
     output wire        lcd_sck,
     output wire        lcd_led,
-    // Pmod JB: HR2046 Resistive Touch SPI
+    // Pmod JB: HR2046 Resistive Touch SPI (used for tap-to-slice Kiru Mosaic)
     output wire        t_clk,
     output wire        t_cs,
     output wire        t_din,
     input  wire        t_do,
-    input  wire        t_irq
+    input  wire        t_irq,
+    // USB HID (PS/2 Mouse for drawing & cursor)
+    inout  wire        ps2_clk,
+    inout  wire        ps2_data
 );
 
     // Pre-declare cross-module control wires so elaboration has zero ordering warnings
@@ -93,7 +96,67 @@ module top (
         end
     end
 
-    // --- HR2046 SPI Touchscreen ---
+    // --- USB HID (PS/2 Mouse, 640x480 space -> divide by 2 for 320x240 precision) ---
+    reg [2:0]  mouse_cfg_step = 3'd0;
+    reg [11:0] mouse_val;
+    reg        mouse_setx, mouse_sety, mouse_setmax_x, mouse_setmax_y;
+
+    always @(posedge clk) begin
+        mouse_val      <= 12'd0;
+        mouse_setx     <= 1'b0;
+        mouse_sety     <= 1'b0;
+        mouse_setmax_x <= 1'b0;
+        mouse_setmax_y <= 1'b0;
+
+        if (rst_level) begin
+            mouse_cfg_step <= 3'd0;
+        end else begin
+            case (mouse_cfg_step)
+                3'd0: begin mouse_val <= 12'd639; mouse_setmax_x <= 1'b1; mouse_cfg_step <= 3'd1; end
+                3'd1: begin mouse_val <= 12'd479; mouse_setmax_y <= 1'b1; mouse_cfg_step <= 3'd2; end
+                3'd2: begin mouse_val <= 12'd320; mouse_setx     <= 1'b1; mouse_cfg_step <= 3'd3; end
+                3'd3: begin mouse_val <= 12'd240; mouse_sety     <= 1'b1; mouse_cfg_step <= 3'd4; end
+                default: mouse_cfg_step <= 3'd4;
+            endcase
+        end
+    end
+
+    wire [11:0] mouse_raw_x;
+    wire [11:0] mouse_raw_y;
+    wire [3:0]  mouse_zpos;
+    wire        mouse_left;
+    wire        mouse_middle;
+    wire        mouse_right;
+    wire        mouse_new_event;
+
+    MouseCtl #(
+        .SYSCLK_FREQUENCY_HZ(100000000),
+        .CHECK_PERIOD_MS(500),
+        .TIMEOUT_PERIOD_MS(100)
+    ) u_mouse (
+        .clk(clk),
+        .rst(1'b0),
+        .xpos(mouse_raw_x),
+        .ypos(mouse_raw_y),
+        .zpos(mouse_zpos),
+        .left(mouse_left),
+        .middle(mouse_middle),
+        .right(mouse_right),
+        .new_event(mouse_new_event),
+        .value(mouse_val),
+        .setx(mouse_setx),
+        .sety(mouse_sety),
+        .setmax_x(mouse_setmax_x),
+        .setmax_y(mouse_setmax_y),
+        .ps2_clk(ps2_clk),
+        .ps2_data(ps2_data)
+    );
+
+    // Divide 640x480 by 2 -> 320x240 for smooth, precise cursor control
+    wire [8:0] mouse_x = (mouse_raw_x[11:1] > 11'd319) ? 9'd319 : mouse_raw_x[9:1];
+    wire [7:0] mouse_y = (mouse_raw_y[11:1] > 11'd239) ? 8'd239 : mouse_raw_y[8:1];
+
+    // --- HR2046 SPI Touchscreen (kept for tap-to-slice Kiru Mosaic) ---
     wire       touch_down;
     wire [8:0] touch_x;
     wire [7:0] touch_y;
@@ -228,7 +291,7 @@ module top (
         .kiru_level_out(kiru_level)
     );
 
-    // --- Touch drawing writer ---
+    // --- Mouse drawing writer (Left-click & drag) ---
     wire        writer_we;
     wire [16:0] writer_wr_addr;
     wire [8:0]  writer_wr_data;
@@ -236,9 +299,9 @@ module top (
     canvas_writer u_writer (
         .clk(clk),
         .rst(rst_level),
-        .touch_x(touch_x),
-        .touch_y(touch_y),
-        .touch_down(touch_down),
+        .touch_x(mouse_x),
+        .touch_y(mouse_y),
+        .touch_down(mouse_left),
         .brush_rgb(active_rgb),
         .brush_size(brush_size),
         .clear_active(clear_active),
@@ -282,10 +345,42 @@ module top (
         end
     end
 
-    // --- Final LCD pixel mux (Bomb > Kiru > Filtered Canvas) ---
-    assign final_pixel_rgb565 = bomb_overlay_en ? bomb_overlay_rgb :
-                                kiru_overlay_en ? kiru_overlay_rgb :
-                                                  canvas_rgb565_r;
+    // --- Lightweight 320x240 crosshair cursor overlay (1-cycle registered) ---
+    wire [8:0]  cursor_adx = (pix_x >= mouse_x) ? (pix_x - mouse_x) : (mouse_x - pix_x);
+    wire [7:0]  cursor_ady = (pix_y >= mouse_y) ? (pix_y - mouse_y) : (mouse_y - pix_y);
+    wire [15:0] cursor_center_rgb = eraser_on ? 16'h4208 :
+        {active_rgb[8:6], active_rgb[8:7], active_rgb[5:3], active_rgb[5:3], active_rgb[2:0], active_rgb[2:1]};
+
+    reg        cursor_overlay_en;
+    reg [15:0] cursor_overlay_rgb;
+
+    always @(posedge clk) begin
+        if (rst_level) begin
+            cursor_overlay_en  <= 1'b0;
+            cursor_overlay_rgb <= 16'h0000;
+        end else if ((cursor_adx == 9'd0) && (cursor_ady == 8'd0)) begin
+            cursor_overlay_en  <= 1'b1;
+            cursor_overlay_rgb <= cursor_center_rgb;
+        end else if (((cursor_adx == 9'd0) && (cursor_ady >= 8'd2) && (cursor_ady <= 8'd5)) ||
+                     ((cursor_ady == 8'd0) && (cursor_adx >= 9'd2) && (cursor_adx <= 9'd5))) begin
+            cursor_overlay_en  <= 1'b1;
+            cursor_overlay_rgb <= 16'h0000;
+        end else if (((cursor_adx == 9'd1) && (cursor_ady >= 8'd2) && (cursor_ady <= 8'd5)) ||
+                     ((cursor_ady == 8'd1) && (cursor_adx >= 9'd2) && (cursor_adx <= 9'd5)) ||
+                     ((cursor_adx == 9'd0) && (cursor_ady == 8'd6)) ||
+                     ((cursor_ady == 8'd0) && (cursor_adx == 9'd6))) begin
+            cursor_overlay_en  <= 1'b1;
+            cursor_overlay_rgb <= 16'hFFFF;
+        end else begin
+            cursor_overlay_en  <= 1'b0;
+        end
+    end
+
+    // --- Final LCD pixel mux (Bomb > Kiru > Mouse Cursor > Filtered Canvas) ---
+    assign final_pixel_rgb565 = bomb_overlay_en   ? bomb_overlay_rgb   :
+                                kiru_overlay_en   ? kiru_overlay_rgb   :
+                                cursor_overlay_en ? cursor_overlay_rgb :
+                                                    canvas_rgb565_r;
 
     // --- 7-segment display (shows active brush RGB priority levels 0..3 or E for Eraser) ---
     segment_display u_seg (
@@ -306,7 +401,7 @@ module top (
         kiru_busy,
         load_busy,
         wiggle_en,
-        touch_down,
+        (mouse_left || touch_down),
         lcd_ready,
         active_rgb
     };

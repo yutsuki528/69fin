@@ -19,6 +19,11 @@ read_verilog [list \
     "$src_dir/SegmentDisplay.v" \
 ]
 
+read_vhdl [list \
+    "$src_dir/Ps2Interface.vhd" \
+    "$src_dir/MouseCtl.vhd" \
+]
+
 read_mem [list "$src_dir/picture_0.mem" "$src_dir/picture_1.mem"]
 read_xdc "$src_dir/Basys3_Master.xdc"
 

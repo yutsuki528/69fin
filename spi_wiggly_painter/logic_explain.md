@@ -1,6 +1,6 @@
 # Retro Wiggly Painter — SPI Touchscreen Edition (`spi_wiggly_painter/`)
 
-This guide explains the **current active design** in `spi_wiggly_painter/` (Basys 3 + **ILI9341 320×240 Landscape SPI LCD** + **HR2046 resistive touch** + **9-bit RGB333** full-canvas). It replaces the older VGA + PS/2 mouse prototype that previously lived in `wiggly_painter/`.
+This guide explains the **current active design** in `spi_wiggly_painter/` (Basys 3 + **ILI9341 320×240 Landscape SPI LCD** + **PS/2 USB-HID mouse for drawing** + **HR2046 resistive touch for Kiru Mosaic tapping** + **9-bit RGB333** full-canvas). It replaces the older VGA + PS/2 mouse prototype that previously lived in `wiggly_painter/`.
 
 ## 1. The Big Picture
 
@@ -8,7 +8,9 @@ Everything centres on one memory: **`canvas_bram`**, a **320×240** grid where e
 
 ```mermaid
 flowchart LR
-    Touch["HR2046 Touch<br/>(Pmod JB)"] --> Writer["canvas_writer<br/>(Bresenham / erase)"]
+    Mouse["PS/2 Mouse<br/>(USB-HID, C17/B17)"] --> Writer["canvas_writer<br/>(Bresenham / erase)"]
+    Mouse --> Cursor["Crosshair Cursor<br/>(1-cycle overlay)"]
+    Touch["HR2046 Touch<br/>(Pmod JB, tap-to-slice)"] --> Kiru
     SW["RGB333 Switches<br/>+ Eraser sw[15]"] --> Writer
     PicROM["picture_loader<br/>(320x240 ROM)"] --> WMux{"Write mux"}
     Bomb["bomb_controller<br/>(white clear)"] --> Writer
@@ -19,6 +21,7 @@ flowchart LR
     RMux --> BRAM
     BRAM --> Filter["color_filter<br/>(RGB333->RGB565)"]
     Filter --> Out{"Final LCD mux"}
+    Cursor --> Out
     Kiru --> Out
     Bomb --> Out
     Out --> LCD["ILI9341 Driver<br/>320x240 SPI (Pmod JA)"]
@@ -44,13 +47,18 @@ Splitting work into small registered stages keeps every path well inside the 10 
 ## 3. Module-by-Module Logic
 
 ### Input Side
-- **[touch_hr2046.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/touch_hr2046.v):** 2-FF synchronizers on `t_irq` and `t_do`. When `t_irq` drops low (`0`), it debounces 1 ms, runs 4 alternating X (`8'hD0`) / Y (`8'h90`) 24-bit SPI reads at 1 MHz, averages the 4 samples (`sum >> 2`), verifies `t_irq` is still low (rejecting lift-off spikes), and maps raw ADC `[220..3850]` to `[0..319] × [0..239]` using `(norm_x * 180) >> 11` and `(norm_y * 135) >> 11`. `sw[9]` flips coordinates 180° (`(319 - x, 239 - y)`).
+- **[MouseCtl.vhd](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/MouseCtl.vhd) + [Ps2Interface.vhd](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/Ps2Interface.vhd):** Digilent PS/2 mouse controller running directly on the 100 MHz clock (`ps2_clk = C17`, `ps2_data = B17` with internal pullups). On power-up (and `btnD`), a 4-step config FSM in `top.v` sets the mouse range to `640×480` and centers it at `(320, 240)`. `top.v` divides coordinates by 2 (`>> 1`, clamped to `[0..319] × [0..239]`) for smooth, precise drawing with **Left-Click & drag**.
+- **[touch_hr2046.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/touch_hr2046.v):** Kept for **tap-to-slice Kiru Mosaic** (`kiru_step_trig = btnU_rise || touch_tap_rise`). Uses 2-FF synchronizers on `t_irq` and `t_do`, debounces 1 ms, runs 4 alternating X (`8'hD0`) / Y (`8'h90`) 24-bit SPI reads at 1 MHz, and rejects lift-off spikes. `sw[9]` flips coordinates 180°.
 - **[debounce.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/debounce.v):** 2-FF synchronizer + 10 ms stability counter for each of the 5 Basys 3 push buttons, outputting `btn_level` and a 1-cycle `btn_rise` pulse.
 
 ### Color Mixing & 7-Segment Readout
-- **Switch mixing in [top.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/top.v):** `sw[8:6]` = Red (`0..7`), `sw[5:3]` = Green (`0..7`), `sw[2:0]` = Blue (`0..7`) in binary (e.g., `011` = strength 3; all down = black `9'h000`).
+- **Unified priority switch control in [top.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/top.v):** `sw[8:6]` = Red (`sw[8]` Strong > `sw[7]` Middle > `sw[6]` Weak), `sw[5:3]` = Green (`sw[5]` > `sw[4]` > `sw[3]`), `sw[2:0]` = Blue (`sw[2]` > `sw[1]` > `sw[0]`). Within each channel, a higher-index switch overrides lower switches (`prio_rgb3`):
+  - **Strong** (`1xx`): RGB333 `3'd7` (`3'b111`, 100%)
+  - **Middle** (`01x`): RGB333 `3'd4` (`3'b100`, ~57%)
+  - **Weak** (`001`): RGB333 `3'd2` (`3'b010`, ~29%)
+  - **Off** (`000`): RGB333 `3'd0` (`3'b000`, 0%; all 9 down = black `9'h000`, all 3 Strong up = white `9'h1FF`)
 - **Non-overridable Eraser:** when `sw[15] == 1`, `active_rgb` is forced to paper white (`9'h1FF`) regardless of any RGB switches that are up.
-- **[SegmentDisplay.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/SegmentDisplay.v):** shows `[E or blank] R G B` across the 4 digits (`E` lights up on digit 3 when Eraser `sw[15]` is ON).
+- **[SegmentDisplay.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/SegmentDisplay.v):** active-low `{g,f,e,d,c,b,a}` mapping matching Basys 3 `SEG[6:0]`; shows `[E or blank] R G B` across the 4 digits (`E` lights up on digit 3 when Eraser `sw[15]` is ON; digits `2..0` display `0` = Off, `1` = Weak, `2` = Middle, `3` = Strong).
 
 ### Framebuffer Memory: [canvas_bram.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/canvas_bram.v)
 - Stores `76,800 × 9-bit` RGB333 pixels (`320 × 240`).
@@ -79,9 +87,9 @@ Registered in `top.v` (`canvas_rgb565_r`) before entering the final pixel mux.
 ### Bomb & Clear: [bomb_controller.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/bomb_controller.v)
 4-state FSM (`S_CLEAR_INIT` → `S_IDLE` → `S_FUSE` → `S_EXPLODE`):
 - **`S_CLEAR_INIT`:** sweeps all 76,800 pixels to white `9'h1FF` on power-on/reset (~0.77 ms).
-- **`S_FUSE`:** shaking retro bomb centered at `(160, 120)` with a burning fuse spark.
-- **`S_EXPLODE`:** expanding white → yellow → orange/red jagged fireball covering the whole 320×240 screen, sweeps `canvas_bram` to white at `CLEAR_START_FRAME = 5`, then expands a smoke ring revealing the clean white canvas.
-- 3-stage pipelined (`deltas/radii` → single-multiply squares → sum & RGB565) with zero cascaded DSPs.
+- **`S_FUSE`:** WigglyPaint-style cartoon bomb centered at `(160, 124)` with hand-drawn 3-frame wobble (`wiggle_ofs` LUT), chunky comic ink outline + white sticker border, growing body right before detonation, urgent pink flash, and alternating `+`/`×` 4-point starburst spark.
+- **`S_EXPLODE`:** expanding 8-point comic-book starburst (white → sunny yellow → hot coral-pink/tangerine with bold black ink outline), sweeps `canvas_bram` to white at `CLEAR_START_FRAME = 5`, then dissolves via a staggered 16×16 **Ben-Day halftone polka-dot wipe** (pink/cyan/yellow/ink dots) revealing the clean white canvas.
+- 3-stage pipelined (`deltas/radii` → single-multiply squares → sum & RGB565) with zero cascaded DSPs and 0 BRAM.
 
 ### Kiru Mosaic (切るたび見えるモザイク): [kiru_mosaic.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mosaic.v) + [kiru_mipmap_bram.v](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/kiru_mipmap_bram.v)
 - **Build phase (~0.84 ms total):**
@@ -108,25 +116,26 @@ Registered in `top.v` (`canvas_rgb565_r`) before entering the final pixel mux.
 
 - **Mutual exclusion:** `kiru_trig` and `load_trig` only fire when `bomb_busy`, `kiru_busy`, and `load_busy` are all low. Drawing is disabled while any busy flag is high. `btnC` (Bomb) immediately cancels Kiru or picture loading.
 - **BRAM port priority:** Write = `picture_loader` → clear sweep → `canvas_writer`. Read = `kiru_mosaic` → `wiggle_engine`.
-- **Pixel mux priority:** `bomb_overlay_rgb` → `kiru_overlay_rgb` → `canvas_rgb565_r`.
-- **LEDs:** `{eraser_on, bomb_busy, kiru_busy, load_busy, wiggle_en, touch_down, lcd_ready, active_rgb[8:0]}`.
+- **Pixel mux priority:** `bomb_overlay_rgb` → `kiru_overlay_rgb` → `cursor_overlay_rgb` (1-cycle black-core + white-halo crosshair showing active brush color) → `canvas_rgb565_r`.
+- **LEDs:** `{eraser_on, bomb_busy, kiru_busy, load_busy, wiggle_en, (mouse_left || touch_down), lcd_ready, active_rgb[8:0]}`.
 
 | Button / Switch | Function |
 |---|---|
-| `btnD` (`U17`) | Reset & clear canvas to white |
+| `btnD` (`U17`) | Reset, clear canvas to white, & re-center mouse cursor |
 | `btnC` (`U18`) | Bomb animation & clear canvas to white |
 | `btnU` (`T18`) | Kiru Mosaic trigger / step cut (manual mode) |
 | `btnL` (`W19`) | Toggle Wiggle ON/OFF (default **OFF**) |
 | `btnR` (`T17`) | Load 320×240 preset picture (1:1) |
-| `sw[8:6]` / `sw[5:3]` / `sw[2:0]` | Red / Green / Blue binary strength (`0..7`) |
+| `sw[8:6]` / `sw[5:3]` / `sw[2:0]` | Red / Green / Blue priority (`Strong > Middle > Weak` → RGB333 `7 / 4 / 2 / 0`; bigger switch overrides lower) |
 | `sw[15]` | **Eraser** (non-overridable, forces white `9'h1FF`) |
-| `sw[13:12]` | Brush size (`00` S, `01` M, `10/11` L) |
-| `sw[11:10]` | Display filter (`00` Normal, `01` Retro DMG, `10/11` Grayscale) |
+| `sw[13:12]` | Brush size (`sw[13] > sw[12]`: `00` S, `01` M, `10/11` L) |
+| `sw[11:10]` | Display filter (`sw[11] > sw[10]`: `00` Normal, `01` Retro DMG, `10/11` Grayscale) |
 | `sw[14]` | Kiru manual-step mode |
 | `sw[9]` | Touch 180° flip |
 
 | LCD Pin (Pmod JA) | FPGA Pin | Touch Pin (Pmod JB) | FPGA Pin |
 |---|---|---|---|
+| `PS2_CLK` (USB-HID) | `C17` (pullup) | `PS2_DATA` (USB-HID) | `B17` (pullup) |
 | `CS` (`JA1`) | `J1` | `T_CLK` (`JB1`) | `A14` |
 | `RESET` (`JA2`) | `L2` | `T_CS` (`JB2`) | `A16` |
 | `DC` (`JA3`) | `J2` | `T_DIN` (`JB3`) | `B15` |
@@ -141,16 +150,16 @@ All **9/9 behavioral tests pass** (`=== ALL TESTS PASSED ===`, 0 errors, 0 warni
 | # | Test | What it verifies |
 |---|---|---|
 | 1 | Reset clear | All 76,800 pixels cleared to white (`9'h1FF`) |
-| 2 | HR2046 touch + RGB mix | SPI model sends coords → draws mixed `9'h0E9` at `(90, 70)` |
+| 2 | Mouse draw + priority RGB | Left-click drag draws priority RGB333 `9'h13A` (`R:011→4`, `G:111→7`, `B:001→2`) at `(90, 70)`; verifies lower switches cannot override higher switches and all-off = `9'h000` |
 | 3 | Eraser override | `sw[15]=1` overrides RGB switches and erases `(90, 70)` back to `9'h1FF` |
 | 4 | Wiggle toggle | Defaults OFF, shifts 3 frames when ON, restores exact addr when OFF |
 | 5 | Color filters | Normal (`fa40`), Retro DMG (`336a`), Grayscale (`6b4d`) all distinct |
 | 6 | Bomb | Overlay asserts and clears canvas back to `9'h1FF` |
 | 7 | Picture ROM loader | Loads SpongeBob 1:1 from `picture_0.mem`/`picture_1.mem` (`cat=048 sky=04a hill=1be`) |
-| 8 | Kiru Mosaic | Builds pyramid, renders tinted blocks, cuts `0→15`, preserves picture |
+| 8 | Touch tap + Kiru Mosaic | Verifies HR2046 `t_irq` tap asserts `touch_down`; builds pyramid, cuts `0→15`, preserves picture |
 | 9 | ILI9341 driver | Completes init ROM (`lcd_ready=1`) and streams RGB565 SPI clocks |
 
-**Synthesis (Vivado 2022.2, `xc7a35tcpg236-1`):** `0 errors`, `0 critical warnings`, **`41 / 50` BRAM tiles (82%)**, `2,139` LUTs (10.3%), `1,099` FFs (2.6%), `11` DSP48E1 (12.2%), **`WNS = +0.260 ns`** at 100 MHz (`0 / 3,854` failing setup endpoints). *(Note: `kiru_mosaic.v` was subsequently tidied to remove 3 benign unused-local-reg warnings and re-verified in `xsim`; re-run [build_check.tcl](file:///c:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/build_check.tcl) before bitstream generation.)*
+**Previous Synthesis (Vivado 2022.2, `xc7a35tcpg236-1`, before the priority-RGB & PS/2 mouse updates):** `0 errors`, `0 critical warnings`, **`41 / 50` BRAM tiles (82%)**, `2,139` LUTs (10.3%), `1,099` FFs (2.6%), `11` DSP48E1 (12.2%), **`WNS = +0.260 ns`** at 100 MHz (`0 / 3,854` failing setup endpoints). *(Re-run Synthesis in Vivado after adding `Ps2Interface.vhd` and `MouseCtl.vhd` to `project_1.xpr` before bitstream generation.)*
 
 ## 6. Redundant Files Audit
 
@@ -160,6 +169,7 @@ All **9/9 behavioral tests pass** (`=== ALL TESTS PASSED ===`, 0 errors, 0 warni
 
 ### Required files for Vivado (`spi_wiggly_painter/`)
 - **Verilog (14):** `top.v`, `debounce.v`, `canvas_bram.v`, `picture_rom.v`, `picture_loader.v`, `color_filter.v`, `touch_hr2046.v`, `ili9341_driver.v`, `canvas_writer.v`, `wiggle_engine.v`, `bomb_controller.v`, `kiru_mipmap_bram.v`, `kiru_mosaic.v`, `SegmentDisplay.v`
+- **VHDL (2):** `Ps2Interface.vhd`, `MouseCtl.vhd` *(add these two files to `project_1.xpr` in Vivado GUI)*
 - **Constraints (1):** `Basys3_Master.xdc`
 - **Memory Init Files (2):** `picture_0.mem` (`65,536` lines), `picture_1.mem` (`11,264` lines)
 - **Helpful non-synthesis files:** `img_to_rgb333_mem.py`, `picture_preview.png`, `a3ba67bd786497467b2a8e4db2b3c868.png`, `tb_spi_wiggly.v`, `build_check.tcl`, `logic_explain.md`

@@ -1,0 +1,4 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/Ps2Interface.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'Ps2Interface'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/panmu/Desktop/hw/hardware/final/spi_wiggly_painter/MouseCtl.vhd" into library work
+INFO: [VRFC 10-3107] analyzing entity 'MouseCtl'

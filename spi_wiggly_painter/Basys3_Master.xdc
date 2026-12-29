@@ -150,6 +150,14 @@ set_property PACKAGE_PIN A15 [get_ports t_irq]
 set_property IOSTANDARD LVCMOS33 [get_ports t_irq]
 set_property PULLUP true [get_ports t_irq]
 
+## USB HID (PS/2 Mouse)
+set_property PACKAGE_PIN C17 [get_ports ps2_clk]
+set_property IOSTANDARD LVCMOS33 [get_ports ps2_clk]
+set_property PULLUP true [get_ports ps2_clk]
+set_property PACKAGE_PIN B17 [get_ports ps2_data]
+set_property IOSTANDARD LVCMOS33 [get_ports ps2_data]
+set_property PULLUP true [get_ports ps2_data]
+
 ## Configuration options
 set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
 set_property BITSTREAM.CONFIG.SPI_BUSWIDTH 4 [current_design]

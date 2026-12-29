@@ -10,6 +10,9 @@ module tb_spi_wiggly;
 
     // --- Testbench stimuli ---
     reg        sim_frame_tick;
+    reg [8:0]  mouse_x;
+    reg [7:0]  mouse_y;
+    reg        mouse_left;
     reg        eraser_on;
     reg [2:0]  sw_r, sw_g, sw_b;
     reg [1:0]  filter_mode;
@@ -216,9 +219,9 @@ module tb_spi_wiggly;
     canvas_writer u_writer (
         .clk(clk),
         .rst(rst),
-        .touch_x(touch_x),
-        .touch_y(touch_y),
-        .touch_down(touch_down),
+        .touch_x(mouse_x),
+        .touch_y(mouse_y),
+        .touch_down(mouse_left),
         .brush_rgb(active_rgb),
         .brush_size(brush_size),
         .clear_active(clear_active),
@@ -299,6 +302,9 @@ module tb_spi_wiggly;
         lcd_sck_edges = 0;
         rst = 1'b1;
         sim_frame_tick = 1'b0;
+        mouse_x = 9'd80;
+        mouse_y = 8'd60;
+        mouse_left = 1'b0;
         eraser_on = 1'b0;
         sw_r = 3'b011; sw_g = 3'b111; sw_b = 3'b001; // R:Mid(4), G:Strong(7), B:Weak(2) -> 9'h13A
         filter_mode = 2'b00;
@@ -333,20 +339,19 @@ module tb_spi_wiggly;
         read_px(9'd319, 8'd239, 9'h1FF, "init_max");
         $display("PASS 1: Reset clear initialized 320x240 BRAM to white (1FF)");
 
-        // 2. HR2046 Touch SPI read + priority RGB (Strong > Middle > Weak) + Bresenham stroke
+        // 2. PS/2 Mouse drawing + priority RGB (Strong > Middle > Weak) + Bresenham stroke
         @(negedge clk);
-        t_irq = 1'b0;
-        wait (touch_down == 1'b1);
+        mouse_x = 9'd80; mouse_y = 8'd60; mouse_left = 1'b1;
         repeat (60) @(posedge clk);
-        // Move stylus to a second coordinate (~90, 70)
-        model_raw_x = 12'd1244;
-        model_raw_y = 12'd1282;
-        repeat (4000) @(posedge clk); // wait for next 4-sample burst + Bresenham
-        t_irq = 1'b1;
-        wait (touch_down == 1'b0);
+        // Drag mouse to second coordinate (90, 70)
+        @(negedge clk);
+        mouse_x = 9'd90; mouse_y = 8'd70;
+        repeat (400) @(posedge clk);
+        @(negedge clk);
+        mouse_left = 1'b0;
         repeat (40) @(posedge clk);
 
-        read_px(touch_x, touch_y, 9'h13A, "touch_end");
+        read_px(9'd90, 8'd70, 9'h13A, "mouse_end");
         // Verify lower switches do not affect color when higher switches are up
         sw_r = 3'b010; sw_g = 3'b100; sw_b = 3'b001; #1;
         if (active_rgb !== 9'h13A) begin
@@ -359,18 +364,17 @@ module tb_spi_wiggly;
             errors = errors + 1;
         end
         sw_r = 3'b011; sw_g = 3'b111; sw_b = 3'b001; #1;
-        $display("PASS 2: HR2046 touch drew priority RGB333 (13A) at (%0d,%0d)", touch_x, touch_y);
+        $display("PASS 2: Mouse drew priority RGB333 (13A) at (90,70)");
 
         // 3. Eraser override (sw[15] = 1 overrides non-zero RGB switches to 9'h1FF)
         @(negedge clk);
         eraser_on = 1'b1;
-        t_irq = 1'b0;
-        wait (touch_down == 1'b1);
+        mouse_x = 9'd90; mouse_y = 8'd70; mouse_left = 1'b1;
         repeat (60) @(posedge clk);
-        t_irq = 1'b1;
-        wait (touch_down == 1'b0);
+        @(negedge clk);
+        mouse_left = 1'b0;
         repeat (20) @(posedge clk);
-        read_px(touch_x, touch_y, 9'h1FF, "eraser_override");
+        read_px(9'd90, 8'd70, 9'h1FF, "eraser_override");
         eraser_on = 1'b0;
         $display("PASS 3: Eraser override (sw[15]=1) erased back to white (1FF)");
 
@@ -446,7 +450,14 @@ module tb_spi_wiggly;
             $display("PASS 7: Picture ROM loaded 1:1 320x240 (cat=%03h sky=%03h hill=%03h)", px_cat, px_sky, px_hill);
         end
 
-        // 8. Kiru Mosaic 15-cut test on the loaded cat picture
+        // 8. Kiru Mosaic 15-cut test + HR2046 touch-tap check
+        @(negedge clk);
+        t_irq = 1'b0;
+        wait (touch_down == 1'b1);
+        @(negedge clk);
+        t_irq = 1'b1;
+        wait (touch_down == 1'b0);
+
         probe_cx = 9'd160; probe_cy = 8'd120;
         @(negedge clk); kiru_trig = 1'b1;
         @(negedge clk); kiru_trig = 1'b0;
@@ -468,7 +479,7 @@ module tb_spi_wiggly;
             errors = errors + 1;
         end
         read_px(9'd160, 8'd120, px_cat, "kiru_preserve");
-        $display("PASS 8: Kiru Mosaic built pyramid, sliced 0->15, and preserved picture");
+        $display("PASS 8: HR2046 touch tap verified; Kiru Mosaic sliced 0->15 and preserved picture");
 
         // 9. ILI9341 SPI LCD init + pixel streaming sanity
         if (!lcd_ready || lcd_sck_edges < 16) begin
